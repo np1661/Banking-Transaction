@@ -1,0 +1,47 @@
+package com.bank.Banking_Transaction.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.bank.Banking_Transaction.dto.AccountResponse;
+import com.bank.Banking_Transaction.dto.CreateAccountRequest;
+import com.bank.Banking_Transaction.service.AccountService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/api/accounts")
+@RequiredArgsConstructor
+public class AccountController {
+	
+	 private final AccountService accountService;
+	 
+	 @PreAuthorize("hasRole('USER')")
+	 @PostMapping
+	 public ResponseEntity<AccountResponse> createAccount(@Valid @RequestBody CreateAccountRequest request) {
+		 return ResponseEntity.ok(accountService.createAccount(request));
+	 }
+	 
+	 @PreAuthorize("hasAnyRole('USER','ADMIN')")
+	 @GetMapping("/{accountNumber}")
+	 public ResponseEntity<AccountResponse> getAccount(@PathVariable String accountNumber) {
+		 return ResponseEntity.ok(accountService.getByAccountNumber(accountNumber));
+		 
+	 }
+	 
+	 @PreAuthorize("hasRole('ADMIN')")
+	 @GetMapping
+	 public ResponseEntity<List<AccountResponse>> getAllAccounts() {
+		 return ResponseEntity.ok( accountService.getAllAccounts());
+	 }
+
+}

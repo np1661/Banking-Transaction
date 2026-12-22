@@ -1,0 +1,300 @@
+{
+  "info": {
+    "_postman_id": "861b9b09-3295-4e38-a75c-e5733c95c5b2",
+    "name": "Banking-Transaction",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52049003",
+    "_collection_link": "https://go.postman.co/collection/52049003-861b9b09-3295-4e38-a75c-e5733c95c5b2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/auth/register",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"testuser\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/auth/login",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "Create Account(Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MTQ5NTE0NSwiZXhwIjoxNzcxNDk4NzQ1fQ.LKVb1WfaoKQ6AMYxXRJzqntPzvuaw2e78Qg4lkJwr5s",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"accountHolderName\": \"Ravi\",\r\n  \"initialBalance\": 10000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/accounts",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Account by id",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MTQ5NTE0NSwiZXhwIjoxNzcxNDk4NzQ1fQ.LKVb1WfaoKQ6AMYxXRJzqntPzvuaw2e78Qg4lkJwr5s",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"accountHolderName\": \"Ravi\",\r\n  \"initialBalance\": 10000\r\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/api/accounts/ACC0000000001",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "accounts",
+                "ACC0000000001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all account",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MTQ5NTE0NSwiZXhwIjoxNzcxNDk4NzQ1fQ.LKVb1WfaoKQ6AMYxXRJzqntPzvuaw2e78Qg4lkJwr5s",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"accountHolderName\": \"Ravi\",\r\n  \"initialBalance\": 10000\r\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/api/accounts",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transfer",
+      "item": [
+        {
+          "name": "Transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImlhdCI6MTc3MTQ5NzUxNiwiZXhwIjoxNzcxNTAxMTE2fQ.jFsoC-sYRlWsxyU2r8nBBovOmhGWB9poRe1c4tnAhyA",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fromAccount\": \"ACC0000000001\",\r\n  \"toAccount\": \"ACC0000000003\",\r\n  \"amount\": 500\r\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/api/transfer",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transfer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Transfer History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImlhdCI6MTc3MTQ5ODY1NywiZXhwIjoxNzcxNTAyMjU3fQ.QJ37a6JOP0oCgOYQRnFYh3VmhFvr6tCQMY6IvzfRW0Y",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:8080/api/transfer/ACC0000000001",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transfer",
+                "ACC0000000001"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Audit log",
+      "item": [
+        {
+          "name": "Get log",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MTQ5OTMwMSwiZXhwIjoxNzcxNTAyOTAxfQ.o3lpWunuTJr9a2nka5uAGlfcviXNkKjOnyZ1yEEmawQ",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:8080/api/audit",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "audit"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
